@@ -1,0 +1,14 @@
+{
+	"luci-app-onliner": {
+		"description": "Grant access to the LuCI online users view",
+		"read": {
+			"ubus": {
+				"luci-rpc": [ "getHostHints" ],
+				"file": [ "exec" ]
+			},
+			"file": {
+				"/bin/sh /usr/share/onliner/onliner.sh": [ "exec" ]
+			}
+		}
+	}
+}

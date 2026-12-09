@@ -1,0 +1,16 @@
+{
+	"admin/status/onliner": {
+		"title": "在线用户",
+		"order": 55,
+		"action": {
+			"type": "view",
+			"path": "onliner/overview"
+		},
+		"depends": {
+			"acl": [ "luci-app-onliner" ],
+			"fs": {
+				"/usr/share/onliner/onliner.sh": "file"
+			}
+		}
+	}
+}
