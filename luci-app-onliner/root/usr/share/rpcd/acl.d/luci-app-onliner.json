@@ -7,8 +7,14 @@
 				"file": [ "exec" ]
 			},
 			"file": {
-				"/bin/sh /usr/share/onliner/onliner.sh": [ "exec" ]
-			}
+				"/bin/sh /usr/share/onliner/onliner.sh": [ "exec" ],
+				"/bin/sh /usr/share/onliner/onliner-scan.sh start": [ "exec" ],
+				"/tmp/onliner.scan.status": [ "read" ]
+			},
+			"uci": [ "onliner" ]
+		},
+		"write": {
+			"uci": [ "onliner" ]
 		}
 	}
 }
