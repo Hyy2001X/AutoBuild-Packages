@@ -15,6 +15,8 @@ OpenWrt 24.10 / 25.x 的 LuCI JavaScript 版在线用户查看插件。
 - 支持为设备设置别名，支持中文、空格和各种符号，按 MAC 地址保存到
   `/etc/config/onliner`；
 - IPv4 / IPv6 地址合并在同一列显示，不再单独显示接口列；
+- 所有设备按最低 IPv4 地址数值升序排列，IPv6-only 设备排在 IPv4 设备之后；
+- 别名按钮直接显示在设备名称下方，避免在窄屏或宽表格中被右侧列裁掉；
 - 页面每 5 秒自动轮询，无需手动刷新；
 - 同一 MAC 的多个 IPv4 / IPv6 地址会合并显示；
 - 静态 IPv4 扫描由独立的 `onliner-scan.sh` 在后台执行，数据采集请求
@@ -74,7 +76,7 @@ make menuconfig
 make package/luci-app-onliner/compile V=s
 ```
 
-安装生成的 `luci-app-onliner_2.0.0-r4_all.ipk` 即可，无需额外安装
+安装生成的 `luci-app-onliner_2.0.0-r7_all.ipk` 即可，无需额外安装
 `luci-compat`。
 
 从旧版升级时，建议先卸载旧包，或确认以下旧文件已删除，避免 Lua 菜单和
